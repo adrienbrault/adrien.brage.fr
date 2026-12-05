@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "adrienbrault/deepseek-v4.1-flash-4x-cmp170hx",
+    "title": "DeepSeek V4.1 Flash on 4× CMP 170HX"
+  },
+  {
+    "repo": "adrienbrault/geekmagic-hacs",
+    "title": "GeekMagic for Home Assistant"
+  },
+  {
+    "repo": "adrienbrault/blitz-py",
+    "title": "blitz-py"
+  },
+  {
+    "repo": "adrienbrault/pi-ui",
+    "title": "pi-ui"
+  },
+  {
+    "repo": "adrienbrault/inkling-2-mini-2x-rtx5090",
+    "title": "Inkling-2-Mini on 2× RTX 5090"
+  },
+  {
+    "repo": "adrienbrault/qwen3.8-flash-next-2x-rtx5090",
+    "title": "Qwen3.8-Flash-Next on 2× RTX 5090"
+  },
+  {
+    "repo": "adrienbrault/qwen3.8-27b-rtx5090",
+    "title": "Qwen3.8-27B on 2× RTX 5090"
+  },
+  {
+    "repo": "adrienbrault/dokuel",
+    "title": "Dokuel"
+  },
+  {
+    "repo": "adrienbrault/cmp-170hx-duct",
+    "title": "CMP 170HX Fan Ducts"
+  },
+  {
+    "repo": "adrienbrault/qwen3.8-flash-next-2x-cmp170hx",
+    "title": "Qwen3.8-Flash-Next on 2× CMP 170HX"
+  },
+  {
+    "repo": "adrienbrault/claude-fix-bash-diffs",
+    "title": "Compact Bash Diffs for Claude Code"
+  },
+  {
+    "repo": "adrienbrault/glm5.3-flash-2x-rtx5090",
+    "title": "GLM-5.3-Flash on 2× RTX 5090"
+  }
+]

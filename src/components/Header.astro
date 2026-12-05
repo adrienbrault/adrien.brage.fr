@@ -1,7 +1,9 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
 
-const navLinks: { href: string; label: string }[] = [];
+const navLinks: { href: string; label: string }[] = [
+  { href: "/projects", label: "Projects" },
+];
 
 const currentPath = Astro.url.pathname;
 ---
