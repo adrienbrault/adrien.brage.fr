@@ -117,7 +117,7 @@ def is_badge(src):
     return False
 
 
-def resolve(src, repo, base_dir=""):
+def resolve(src, repo, ref, base_dir=""):
     src = html.unescape(src.strip())
     if src.startswith("//"):
         src = "https:" + src
@@ -135,10 +135,10 @@ def resolve(src, repo, base_dir=""):
         # A path that climbs above the repository root is not fetchable.
         path = re.sub(r"^(?:\.\./)+", "", path)
     quoted = urllib.parse.quote(path, safe="/%:@!$&()*+,;=-._~")
-    return f"{RAW}/{repo}/HEAD/{quoted}"
+    return f"{RAW}/{repo}/{ref}/{quoted}"
 
 
-def image_candidates(text, repo, base_dir=""):
+def image_candidates(text, repo, ref, base_dir=""):
     text = CODE_FENCE.sub("", text)
     text = HTML_COMMENT.sub("", text)
     text = INLINE_CODE.sub("", text)
@@ -146,7 +146,7 @@ def image_candidates(text, repo, base_dir=""):
         src = match.group(1) or match.group(2)
         if not src or is_badge(src):
             continue
-        yield resolve(src, repo, base_dir)
+        yield resolve(src, repo, ref, base_dir)
 
 
 def parse_size(data):
@@ -234,12 +234,24 @@ def fetch_repo(repo):
     return json.loads(body)
 
 
-def fetch_readme(repo):
-    status, body = curl(f"{API}/repos/{repo}/readme", api_headers())
+def fetch_head(repo):
+    """Returns the default branch's tip SHA, or None for an empty repository."""
+    url = f"{API}/repos/{repo}/commits/HEAD"
+    status, body = curl(url, api_headers("application/vnd.github.sha"))
+    if status == 409:
+        return None
+    if status != 200:
+        raise HttpError(status, url)
+    return body.decode("ascii").strip()
+
+
+def fetch_readme(repo, ref):
+    url = f"{API}/repos/{repo}/readme?ref={ref}"
+    status, body = curl(url, api_headers())
     if status == 404:
         return None
     if status != 200:
-        raise HttpError(status, f"{API}/repos/{repo}/readme")
+        raise HttpError(status, url)
     return json.loads(body)
 
 
@@ -251,13 +263,17 @@ def clean_text(value):
 
 
 def first_image(repo):
-    readme = fetch_readme(repo)
+    # Relative images are pinned to the commit the README was read at: a HEAD
+    # URL breaks as soon as the repository renames or deletes the file, while
+    # the generated data is only refreshed weekly.
+    sha = fetch_head(repo)
+    readme = fetch_readme(repo, sha) if sha else None
     if not readme:
         print(f"{repo}: no README", file=sys.stderr)
         return None
     text = base64.b64decode(readme["content"]).decode("utf-8", "replace")
     base_dir = posixpath.dirname(readme.get("path") or "")
-    for index, src in enumerate(image_candidates(text, repo, base_dir)):
+    for index, src in enumerate(image_candidates(text, repo, sha, base_dir)):
         if index >= MAX_CANDIDATES:
             break
         if not host_allowed(src):
