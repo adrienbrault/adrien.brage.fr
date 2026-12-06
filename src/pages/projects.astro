@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../lib/projects";
+---
+
+<BaseLayout
+  title="Projects"
+  description="A curated selection of open-source projects by Adrien Brault-Lesage."
+>
+  <header class="mb-8">
+    <h1 class="text-4xl font-bold mb-4">Projects</h1>
+    <p class="text-lg text-[var(--color-text-muted)]">
+      A hand-picked selection of things I've open-sourced.
+    </p>
+  </header>
+
+  {
+    projects.length === 0 ? (
+      <p class="text-[var(--color-text-muted)]">Projects coming soon!</p>
+    ) : (
+      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {projects.map((project) => (
+          <li class="flex">
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <a
+    href="https://github.com/adrienbrault?tab=repositories"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-8 inline-block text-[var(--color-accent)] hover:underline"
+  >
+    More on GitHub &rarr;
+  </a>
+</BaseLayout>
